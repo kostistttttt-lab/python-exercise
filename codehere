@@ -1,0 +1,82 @@
+import json,os
+choice=0
+run=True
+books={}
+def load_books(filename):
+    global books
+    with open(filename,"r",encoding="utf-8")as file:
+        books=jason.load(file)
+def create_books():
+    if(not os.path.exists("books.json")):
+        myBooks=[{"id":1,"title":"1994","author":"Onwel","price":12,5,"available":true},
+        {"id":2,"title":"Mockingbird","author":"Marry","price":13,5,"available":false}
+        {"id":3,"title":"Hobbit","author":"Tolkin","price":15,5,"available":true}]
+    with open("books.json","a",encoding="utf-8")as file:
+        json.dump(myBooks,file,ensure_ascii=False)
+def UI():
+    print("My bookstore v0.1")
+    print("Select an action (1-6)")
+    print("1)Display all Books.")
+    print("2)Add a new Book.")
+    print("3)Update the Price for a Book.")
+    print("4) Save books to file.")
+    print("5) Exit.")
+def display_books():
+    global books
+    os.system("cls")
+    print("available Books")
+    for book in books:
+        if book["available"]:
+            print(f"-{book["title"]}({book["author"]}):{book["price"]}$")
+            os.system("pause")
+def add_book():
+    global books
+    title=input("Give the title")
+    author=input("Give the authors name")
+    price=input("give me the new price")
+    available=("Give the availability")
+    new_book={"id":len(books)+1,"title":title,"author":author,"price":price,"available":available,}
+    books.append(new_book)
+    print("\nBooks was added!")
+    os.system("pause")
+def update_price():
+    global books
+    title=input("Give the Book Title")
+    price=input("Give the new Price")
+    for book in books:
+        if book["title"]==title:
+            book["price"]=price
+    os.system("pause")
+def save_books():
+    global books
+    with open("books.json","w",encoding="utf-8")as file:
+        json.dump(books,file,indent=2,ensure_ascii=False)
+    print("The file books.json was saved succesfully")
+    os.system("pause")
+create_books()
+load_books("books.json")
+while(run==True):
+    os.system("cls")
+    UI()
+    choice=int(input("Enter your choice"))
+    match (choice):
+        case 1:display_books()
+        case 2:add_book()
+        case 3:update_price()
+        case 4:save_books()
+        case 5: run=False
+        case_:print("Only numbers between 1-5 please.")
+
+print("Have a nice Day.")    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
