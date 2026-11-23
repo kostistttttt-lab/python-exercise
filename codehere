@@ -8,9 +8,9 @@ def load_books(filename):
         books=jason.load(file)
 def create_books():
     if(not os.path.exists("books.json")):
-        myBooks=[{"id":1,"title":"1994","author":"Onwel","price":12,5,"available":true},
-        {"id":2,"title":"Mockingbird","author":"Marry","price":13,5,"available":false}
-        {"id":3,"title":"Hobbit","author":"Tolkin","price":15,5,"available":true}]
+        myBooks=[{"id":1,"title":"1994","author":"Onwel","price":12.5,"available":true},
+        {"id":2,"title":"Mockingbird","author":"Marry","price":13.5,"available":false},
+        {"id":3,"title":"Hobbit","author":"Tolkin","price":15.5,"available":true}]
     with open("books.json","a",encoding="utf-8")as file:
         json.dump(myBooks,file,ensure_ascii=False)
 def UI():
@@ -68,6 +68,17 @@ while(run==True):
         case_:print("Only numbers between 1-5 please.")
 
 print("Have a nice Day.")    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     
     
     
