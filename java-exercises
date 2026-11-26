@@ -1,0 +1,5 @@
+interface IVehicle
+{
+public void setInfo(int info1, int info2);
+public void getInfo();
+}
