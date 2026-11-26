@@ -1,5 +1,54 @@
+package mainclass;
+
+public class main {
+
+	public static void main(String[] args) {
+Car car=new Car();
+car.setinfo(50000,2010);
+car.getinfo();
+Bicycle bicycle=new Bicycle();
+bicycle.setinfo(1,4);
+bicycle.getinfo();
+
+		
+	}
+
+}
+
+
 interface IVehicle
 {
 public void setInfo(int info1, int info2);
 public void getInfo();
+}
+
+class Car implements IVehicle{
+	int miles;
+	int year;
+
+public void setinfo(int info1,int info2) {
+miles=info1;
+year=info2;
+}
+public void getinfo()
+{
+	System.out.println("Car info:");
+	System.out.println("Miles: "+ miles);
+	System.out.println("Year: "+ year);
+}
+}
+
+class Bicycle implements IVehicle {
+	int passenger;
+	int wheels;
+	public void setinfo(int info1,int info2) {
+		passenger=info1;
+		wheels=info2;
+		}
+		public void getinfo()
+		{
+			System.out.println("Bicycle info:");
+			System.out.println("Passenger: "+ passenger);
+			System.out.println("Wheels: "+ wheels);
+		}
 }
